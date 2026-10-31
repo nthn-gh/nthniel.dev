@@ -89,6 +89,7 @@
       const progress = Math.min((time - startTime) / 1700, 1);
       draw(progress);
       if (progress < 1) frameId = requestAnimationFrame(animate);
+      else portrait.classList.add('is-clear');
     }
     frameId = requestAnimationFrame(animate);
   }
@@ -114,13 +115,16 @@
     new ResizeObserver(() => {
       if (!started || (Math.round(portrait.clientWidth) === width && Math.round(portrait.clientHeight) === height)) return;
       cancelAnimationFrame(frameId);
-      if (prepare()) draw(1);
+      if (prepare()) {
+        draw(1);
+        portrait.classList.add('is-clear');
+      }
     }).observe(portrait);
   }
 
   motion.addEventListener?.('change', (event) => {
     if (!event.matches) return;
     cancelAnimationFrame(frameId);
-    portrait.classList.remove('is-particles');
+    portrait.classList.remove('is-particles', 'is-clear');
   });
 })();
