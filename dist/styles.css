@@ -27,12 +27,16 @@ h1>span{display:block;white-space:nowrap}.period{margin-left:.02em}
 .link-card{position:relative;min-height:155px;padding:30px clamp(28px,3.2vw,56px);border-bottom:1px solid #666;display:flex;flex-direction:column;justify-content:center;gap:12px;transition:background .2s ease,color .2s ease}
 .link-card:first-child{border-top:1px solid #666}
 .link-card:hover,.link-card:focus-visible{background:#202020;color:var(--ink)}
-.link-name{font-size:clamp(36px,3.8vw,64px);font-weight:700;line-height:1;letter-spacing:-.075em}
-.link-detail{font-size:14px;overflow-wrap:anywhere}
+.link-main{display:grid;grid-template-columns:48px 14px minmax(0,1fr);align-items:center;gap:14px;min-width:0}
+.link-logo{display:block;width:48px;height:48px;flex:none}
+.tiktok-logo{filter:invert(1)}
+.link-separator{font-size:24px;line-height:1}
+.link-handle{min-width:0;font-size:clamp(18px,2vw,26px);font-weight:600;letter-spacing:-.045em;overflow-wrap:anywhere}
+.link-card-email .link-handle{font-size:clamp(15px,1.35vw,19px);letter-spacing:-.025em}
 .link-arrow{position:absolute;right:clamp(28px,3.2vw,56px);top:32px;font-size:27px;line-height:1}
 .link-panel-bottom{height:95px;padding:0 clamp(28px,3.2vw,56px);display:flex;align-items:center;gap:12px}
 .panel-line{width:76px;height:2px;background:var(--ink)}.panel-dot{width:10px;height:10px;border-radius:50%;background:var(--ink)}
 @media(max-width:900px){.main-grid{grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr)}h1{font-size:clamp(62px,8.5vw,105px)}.identity-bottom{align-items:flex-start;flex-direction:column;gap:28px}.portrait{width:min(100%,350px)}}
-@media(max-width:700px){.page-frame{min-height:calc(100svh - 24px);margin:12px}.topbar{min-height:65px;padding:0 24px}.main-grid{display:flex;flex-direction:column;min-height:0}.identity{min-height:0;padding:54px 24px 32px;gap:36px}.identity h1{font-size:clamp(48px,13.5vw,94px)}.identity-bottom{gap:26px}.role{font-size:16px}.portrait{width:min(100%,420px)}.link-panel{border-left:0;border-top:2px solid var(--line)}.link-panel-top{min-height:65px;padding:0 24px}.link-list{display:block}.link-card{min-height:125px;padding:24px}.link-name{font-size:42px}.link-arrow{right:24px;top:24px}.link-panel-bottom{height:58px;padding:0 24px}}
-@media(max-width:370px){.identity{min-height:405px;padding-top:48px}.identity h1{font-size:13vw}.role{font-size:14px}.link-detail{font-size:12px}}
+@media(max-width:700px){.page-frame{min-height:calc(100svh - 24px);margin:12px}.topbar{min-height:65px;padding:0 24px}.main-grid{display:flex;flex-direction:column;min-height:0}.identity{min-height:0;padding:54px 24px 32px;gap:36px}.identity h1{font-size:clamp(48px,13.5vw,94px)}.identity-bottom{gap:26px}.role{font-size:16px}.portrait{width:min(100%,420px)}.link-panel{border-left:0;border-top:2px solid var(--line)}.link-panel-top{min-height:65px;padding:0 24px}.link-list{display:block}.link-card{min-height:125px;padding:24px}.link-main{grid-template-columns:42px 12px minmax(0,1fr);gap:12px}.link-logo{width:42px;height:42px}.link-handle{font-size:20px}.link-card-email .link-handle{font-size:16px}.link-arrow{right:24px;top:24px}.link-panel-bottom{height:58px;padding:0 24px}}
+@media(max-width:370px){.identity{min-height:405px;padding-top:48px}.identity h1{font-size:13vw}.role{font-size:14px}.link-card-email .link-handle{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.link-card{transition:none}}
