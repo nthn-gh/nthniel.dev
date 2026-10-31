@@ -12,13 +12,14 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:-7px}
 .brand{font-size:36px;font-weight:800;letter-spacing:-.13em;line-height:1}.brand span{margin-left:1px}
 .domain{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
 .main-grid{flex:1;min-height:600px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,.72fr)}
-.identity{min-width:0;padding:clamp(40px,5vw,86px) clamp(24px,3.8vw,64px) 36px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.identity{min-width:0;padding:clamp(40px,5vw,86px) clamp(24px,3.8vw,64px) 36px;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(36px,4vw,72px);overflow:hidden}
 .identity-copy{position:relative;z-index:1}
 h1{margin:0;font-size:clamp(68px,8.3vw,154px);font-weight:800;line-height:.84;letter-spacing:-.105em;text-transform:uppercase}
 h1>span{display:block;white-space:nowrap}.period{margin-left:.02em}
-.role{margin:clamp(30px,5.5vw,78px) 0 0;padding-left:16px;border-left:4px solid var(--ink);font-size:clamp(15px,1.5vw,22px);font-weight:600;line-height:1.45;letter-spacing:-.025em}
-.portrait{width:clamp(190px,20vw,290px);aspect-ratio:1;margin:28px 0 0;align-self:flex-end;border:2px solid var(--ink);padding:8px;flex:none}
-.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1)}
+.identity-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(28px,3vw,50px)}
+.role{max-width:350px;margin:0 0 2px;padding-left:16px;border-left:4px solid var(--ink);font-size:clamp(15px,1.5vw,22px);font-weight:600;line-height:1.45;letter-spacing:-.025em}
+.portrait{width:clamp(270px,26vw,380px);aspect-ratio:1;margin:0;flex:none;border:1px solid var(--ink);overflow:hidden}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .link-panel{min-width:0;border-left:2px solid var(--line);background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
 .link-panel-top{min-height:95px;padding:0 clamp(28px,3.2vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #666;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .link-panel-top span:last-child{font-size:26px;font-weight:400;line-height:1}
@@ -31,7 +32,7 @@ h1>span{display:block;white-space:nowrap}.period{margin-left:.02em}
 .link-arrow{position:absolute;right:clamp(28px,3.2vw,56px);top:32px;font-size:27px;line-height:1}
 .link-panel-bottom{height:95px;padding:0 clamp(28px,3.2vw,56px);display:flex;align-items:center;gap:12px}
 .panel-line{width:76px;height:2px;background:var(--ink)}.panel-dot{width:10px;height:10px;border-radius:50%;background:var(--ink)}
-@media(max-width:900px){.main-grid{grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr)}h1{font-size:clamp(62px,8.5vw,105px)}}
-@media(max-width:700px){.page-frame{min-height:calc(100svh - 24px);margin:12px}.topbar{min-height:65px;padding:0 24px}.main-grid{display:flex;flex-direction:column;min-height:0}.identity{min-height:440px;padding:54px 24px 24px}.identity h1{font-size:clamp(48px,13.5vw,94px)}.role{margin-top:32px;font-size:16px}.portrait{width:min(100%,320px);align-self:center;margin-top:36px}.link-panel{border-left:0;border-top:2px solid var(--line)}.link-panel-top{min-height:65px;padding:0 24px}.link-list{display:block}.link-card{min-height:125px;padding:24px}.link-name{font-size:42px}.link-arrow{right:24px;top:24px}.link-panel-bottom{height:58px;padding:0 24px}}
+@media(max-width:900px){.main-grid{grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr)}h1{font-size:clamp(62px,8.5vw,105px)}.identity-bottom{align-items:flex-start;flex-direction:column;gap:28px}.portrait{width:min(100%,350px)}}
+@media(max-width:700px){.page-frame{min-height:calc(100svh - 24px);margin:12px}.topbar{min-height:65px;padding:0 24px}.main-grid{display:flex;flex-direction:column;min-height:0}.identity{min-height:0;padding:54px 24px 32px;gap:36px}.identity h1{font-size:clamp(48px,13.5vw,94px)}.identity-bottom{gap:26px}.role{font-size:16px}.portrait{width:min(100%,420px)}.link-panel{border-left:0;border-top:2px solid var(--line)}.link-panel-top{min-height:65px;padding:0 24px}.link-list{display:block}.link-card{min-height:125px;padding:24px}.link-name{font-size:42px}.link-arrow{right:24px;top:24px}.link-panel-bottom{height:58px;padding:0 24px}}
 @media(max-width:370px){.identity{min-height:405px;padding-top:48px}.identity h1{font-size:13vw}.role{font-size:14px}.link-detail{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.link-card{transition:none}}
