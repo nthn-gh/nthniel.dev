@@ -45,8 +45,11 @@
       const xOffset = (row % 2) * (step / 2);
       for (let x = step / 2 + xOffset; x < width; x += step) {
         const offset = (Math.floor(y) * width + Math.floor(x)) * 4;
+        const alpha = pixels[offset + 3] / 255;
+        if (alpha < 0.125) continue;
         particles.push({
           x, y,
+          alpha,
           startX: width / 2 + (Math.random() - 0.5) * width * 0.7,
           startY: height / 2 + (Math.random() - 0.5) * height * 0.7,
           delay: Math.random() * 0.25,
@@ -62,7 +65,7 @@
     for (const particle of particles) {
       const local = Math.max(0, Math.min(1, (progress - particle.delay) / (1 - particle.delay)));
       const eased = 1 - Math.pow(1 - local, 3);
-      context.globalAlpha = 0.25 + local * 0.75;
+      context.globalAlpha = (0.25 + local * 0.75) * particle.alpha;
       context.fillStyle = particle.color;
       context.beginPath();
       context.arc(

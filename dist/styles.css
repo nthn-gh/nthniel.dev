@@ -18,7 +18,7 @@ h1{margin:0;font-size:clamp(68px,8.3vw,154px);font-weight:800;line-height:.84;le
 h1>span{display:block;white-space:nowrap}.period{margin-left:.02em}
 .identity-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(28px,3vw,50px)}
 .role{max-width:350px;margin:0 0 2px;padding-left:16px;border-left:4px solid var(--ink);font-size:clamp(15px,1.5vw,22px);font-weight:600;line-height:1.45;letter-spacing:-.025em}
-.portrait{position:relative;width:clamp(270px,26vw,380px);aspect-ratio:1;margin:0;flex:none;border:1px solid var(--ink);overflow:hidden}
+.portrait{position:relative;width:clamp(270px,26vw,380px);aspect-ratio:1;margin:0;flex:none;overflow:hidden}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .portrait-particles{position:absolute;inset:0;display:none;width:100%;height:100%;pointer-events:none}
 .portrait.is-particles img{opacity:0}
