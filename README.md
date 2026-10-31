@@ -1,6 +1,6 @@
 # nthniel portfolio
 
-A responsive, flat black-and-white portfolio site. The publishable files are in `dist/`.
+A responsive, flat portfolio site with a black background and white text. The publishable files are in `dist/`.
 
 ## Personalize it
 
