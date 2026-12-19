@@ -20,7 +20,7 @@ class ProjectRequest extends FormRequest
             'title' => 'required|string|max:120',
             'description' => 'nullable|string|max:1000',
             'category' => 'nullable|string|max:60',
-            'project_url' => 'nullable|url|max:255',
+            'project_url' => 'nullable|url:http,https|max:255',
         ];
     }
 

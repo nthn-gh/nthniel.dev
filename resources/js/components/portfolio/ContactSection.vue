@@ -1,13 +1,20 @@
 <script setup lang="ts">
 import { reset, setErrors } from '@formkit/vue';
 import { router } from '@inertiajs/vue3';
+import { ref } from 'vue';
+
+// true while the message is being sent (stops double clicks)
+const sending = ref(false);
 
 // Runs when the Contact form is submitted.
 // "data" has the name, email and message the visitor typed.
 function sendMessage(data: { name: string; email: string; message: string }) {
+    sending.value = true;
+
     // Send it to MessageController@store
     router.post('/contact', data, {
         preserveScroll: true,
+        onFinish: () => (sending.value = false),
         onSuccess: () => reset('contact-form'),
         onError: (errors) => setErrors('contact-form', [], errors),
     });
@@ -47,7 +54,7 @@ function sendMessage(data: { name: string; email: string; message: string }) {
                     label="Message"
                     validation="required|length:0,2000"
                 />
-                <FormKit type="submit" label="Send message" />
+                <FormKit type="submit" label="Send message" :disabled="sending" />
             </FormKit>
         </div>
     </section>

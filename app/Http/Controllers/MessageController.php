@@ -15,7 +15,7 @@ class MessageController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Thanks! Your message was sent.']);
 
-        return redirect()->back();
+        return redirect()->route('home');
     }
 
     // Show the Inbox page (owner only)

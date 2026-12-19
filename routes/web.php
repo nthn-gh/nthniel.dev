@@ -16,17 +16,18 @@ Route::post('contact', [MessageController::class, 'store'])
 // Signed-in users
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+});
 
-    // Portfolio owner only (see the "manage-portfolio" gate in AppServiceProvider)
-    Route::middleware('can:manage-portfolio')->group(function () {
-        Route::get('projects', [ProjectController::class, 'index'])->name('projects.index');
-        Route::post('projects', [ProjectController::class, 'store'])->name('projects.store');
-        Route::put('projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
-        Route::delete('projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
+// Portfolio owner only (see the "manage-portfolio" gate in AppServiceProvider).
+// Anyone else who is logged in gets 403 Forbidden.
+Route::middleware(['auth', 'can:manage-portfolio'])->group(function () {
+    Route::get('projects', [ProjectController::class, 'index'])->name('projects.index');
+    Route::post('projects', [ProjectController::class, 'store'])->name('projects.store');
+    Route::put('projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
+    Route::delete('projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
 
-        Route::get('inbox', [MessageController::class, 'index'])->name('inbox.index');
-        Route::patch('inbox/{message}/read', [MessageController::class, 'markAsRead'])->name('inbox.read');
-    });
+    Route::get('inbox', [MessageController::class, 'index'])->name('inbox.index');
+    Route::patch('inbox/{message}/read', [MessageController::class, 'markAsRead'])->name('inbox.read');
 });
 
 require __DIR__.'/settings.php';

@@ -12,6 +12,14 @@ class DatabaseSeeder extends Seeder
     // Run with: php artisan migrate --seed
     public function run(): void
     {
+        // Never put demo accounts on the live website.
+        // On the live site, use "php artisan portfolio:owner" instead.
+        if (app()->isProduction()) {
+            $this->command->error('Demo data is for your laptop only. Use: php artisan portfolio:owner');
+
+            return;
+        }
+
         // 1. The portfolio owner (password: "password")
         User::factory()->create([
             'name' => 'Nathaniel Abarca',

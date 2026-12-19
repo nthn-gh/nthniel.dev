@@ -49,4 +49,15 @@ class ContactInboxTest extends TestCase
 
         $this->assertNotNull($message->fresh()->read_at);
     }
+
+    public function test_guests_and_non_owners_cannot_mark_messages_as_read()
+    {
+        $visitor = User::factory()->create(['email' => 'visitor@example.com']);
+        $message = Message::create(['name' => 'Juan', 'email' => 'juan@example.com', 'message' => 'Hi']);
+
+        $this->patch(route('inbox.read', $message))->assertRedirect(route('login'));
+        $this->actingAs($visitor)->patch(route('inbox.read', $message))->assertForbidden();
+
+        $this->assertNull($message->fresh()->read_at);
+    }
 }

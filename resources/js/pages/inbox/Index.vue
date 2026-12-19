@@ -55,7 +55,7 @@ function formatDate(value: string) {
                     <div class="flex flex-wrap items-start justify-between gap-2">
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="font-medium">{{ message.name }}</span>
+                                <span class="font-medium break-words">{{ message.name }}</span>
                                 <Badge v-if="message.read_at === null">New</Badge>
                                 <Badge v-else variant="secondary">Read</Badge>
                             </div>
@@ -71,7 +71,7 @@ function formatDate(value: string) {
                         </span>
                     </div>
 
-                    <p class="text-sm whitespace-pre-line">{{ message.message }}</p>
+                    <p class="text-sm break-words whitespace-pre-line">{{ message.message }}</p>
 
                     <div class="flex flex-wrap gap-2">
                         <Button

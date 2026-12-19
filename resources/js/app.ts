@@ -11,17 +11,25 @@ const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
+    // Pick the layout for each page
     layout: (name) => {
-        switch (true) {
-            case name === 'Portfolio':
-                return null;
-            case name.startsWith('auth/'):
-                return AuthLayout;
-            case name.startsWith('settings/'):
-                return [AppLayout, SettingsLayout];
-            default:
-                return AppLayout;
+        // The public portfolio has its own design, no layout
+        if (name === 'Portfolio') {
+            return null;
         }
+
+        // Login, register, etc.
+        if (name.startsWith('auth/')) {
+            return AuthLayout;
+        }
+
+        // Settings pages get the sidebar + the settings menu
+        if (name.startsWith('settings/')) {
+            return [AppLayout, SettingsLayout];
+        }
+
+        // Everything else (Dashboard, Manage Projects, Inbox) gets the sidebar
+        return AppLayout;
     },
     withApp: (app) => {
         // FormKit powers the project form and the contact form

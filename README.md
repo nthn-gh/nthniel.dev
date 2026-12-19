@@ -84,7 +84,7 @@ composer run dev
 
 Open <http://localhost:8000>.
 
-## Demo accounts
+## Demo accounts (your laptop only)
 
 `php artisan migrate --seed` creates two verified accounts. The password for both is `password`.
 
@@ -93,7 +93,19 @@ Open <http://localhost:8000>.
 | Portfolio owner | `owner@nthniel.dev` (the value of `PORTFOLIO_OWNER_EMAIL`) | Yes |
 | Demo visitor | `visitor@example.com` | No (gets 403) |
 
-To make a different email the owner, change `PORTFOLIO_OWNER_EMAIL` in `.env`, then run `php artisan config:clear` and `php artisan migrate:fresh --seed`. Change the demo password before you host the app.
+The seeder refuses to run when `APP_ENV=production`, so these demo accounts never reach the live site.
+
+## Creating the real owner account
+
+The owner is whoever has the email in `PORTFOLIO_OWNER_EMAIL`. If it is not set, nobody is the owner. To create the owner account (or change its password) without touching any saved projects or messages:
+
+```bash
+# 1. Put your email in .env, for example PORTFOLIO_OWNER_EMAIL=you@example.com
+# 2. Clear the cached settings
+php artisan config:clear
+# 3. Create the account (asks for your name and a password of 12+ characters)
+php artisan portfolio:owner
+```
 
 ## Screenshots
 
@@ -127,7 +139,7 @@ Phone width
 | Layout | The portfolio, dashboard, and Manage Projects page work at phone (390 px) and desktop (1440 px) widths. |
 | Contact and Inbox | A sent message appears in the Inbox as "New" and changes to "Read" after "Mark as read". |
 
-Automated tests: `php artisan test`
+Automated tests: `php artisan test` (no `npm run build` needed first)
 
 ## Hosting (bonus)
 

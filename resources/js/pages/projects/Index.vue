@@ -38,16 +38,22 @@ const form = ref({
 // null = we are adding a new project, a number = we are editing that project
 const editingId = ref<number | null>(null);
 
+// true while the form is being sent (stops double clicks)
+const saving = ref(false);
+
 const categories = ['Web App', 'Desktop App', 'Mobile App', 'Game', 'Other'];
 
 // Runs when the form is submitted
 function saveProject() {
+    saving.value = true;
+
     if (editingId.value === null) {
         // ADD: send the form to ProjectController@store
         router.post('/projects', form.value, {
             preserveScroll: true,
             onSuccess: () => clearForm(),
             onError: (errors) => setErrors('project-form', [], errors),
+            onFinish: () => (saving.value = false),
         });
     } else {
         // EDIT: send the form to ProjectController@update
@@ -55,6 +61,7 @@ function saveProject() {
             preserveScroll: true,
             onSuccess: () => clearForm(),
             onError: (errors) => setErrors('project-form', [], errors),
+            onFinish: () => (saving.value = false),
         });
     }
 }
@@ -86,6 +93,11 @@ function clearForm() {
 // Delete a project (asks first)
 function deleteProject(project: Project) {
     if (confirm('Delete "' + project.title + '"?')) {
+        // If we were editing this project, empty the form too
+        if (editingId.value === project.id) {
+            clearForm();
+        }
+
         router.delete('/projects/' + project.id, { preserveScroll: true });
     }
 }
@@ -156,6 +168,7 @@ function deleteProject(project: Project) {
                         <div class="flex flex-wrap items-center gap-2">
                             <FormKit
                                 type="submit"
+                                :disabled="saving"
                                 :label="
                                     editingId === null
                                         ? 'Add project'
@@ -198,14 +211,14 @@ function deleteProject(project: Project) {
                         >
                             <div class="min-w-0">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="font-medium">{{ project.title }}</h3>
+                                    <h3 class="font-medium break-words">{{ project.title }}</h3>
                                     <Badge v-if="project.category" variant="secondary">
                                         {{ project.category }}
                                     </Badge>
                                 </div>
                                 <p
                                     v-if="project.description"
-                                    class="mt-1 text-sm text-muted-foreground"
+                                    class="mt-1 text-sm break-words text-muted-foreground"
                                 >
                                     {{ project.description }}
                                 </p>

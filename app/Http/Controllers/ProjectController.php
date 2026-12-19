@@ -18,15 +18,14 @@ class ProjectController extends Controller
         ]);
     }
 
-    // Save a new project
+    // Add a new project
     public function store(ProjectRequest $request)
     {
         Project::create($request->validated());
-
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Project added.']);
-
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Project added!']);
         return redirect()->route('projects.index');
     }
+
 
     // Update a project
     public function update(ProjectRequest $request, Project $project)

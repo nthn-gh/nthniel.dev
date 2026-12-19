@@ -106,4 +106,28 @@ class ProjectManagementTest extends TestCase
 
         $this->assertDatabaseCount('projects', 0);
     }
+
+    public function test_unverified_non_owners_get_403()
+    {
+        $visitor = User::factory()->unverified()->create(['email' => 'new@example.com']);
+
+        $this->actingAs($visitor)->get(route('projects.index'))->assertForbidden();
+    }
+
+    public function test_project_url_must_be_http_or_https()
+    {
+        $this->actingAs($this->owner())
+            ->post(route('projects.store'), ['title' => 'FTP link', 'project_url' => 'ftp://example.com'])
+            ->assertSessionHasErrors('project_url');
+
+        $this->assertDatabaseCount('projects', 0);
+    }
+
+    public function test_nobody_is_owner_when_owner_email_is_not_set()
+    {
+        config(['portfolio.owner_email' => null]);
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('projects.index'))->assertForbidden();
+    }
 }
